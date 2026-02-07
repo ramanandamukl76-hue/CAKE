@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Love Anniversary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Playfair+Display:wght@400;600&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .font-romantic {
+      font-family: 'Great Vibes', cursive;
+    }
+    
+    .font-elegant {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.15); }
+    }
+    
+    @keyframes ringPop {
+      0% { transform: translateY(100px) scale(0); opacity: 0; }
+      60% { transform: translateY(-20px) scale(1.1); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    
+    @keyframes ringGlow {
+      0%, 100% { filter: drop-shadow(0 0 10px #ffd700) drop-shadow(0 0 20px #ffd700); }
+      50% { filter: drop-shadow(0 0 20px #ffd700) drop-shadow(0 0 40px #ffd700) drop-shadow(0 0 60px #fff); }
+    }
+    
+    @keyframes cakeLeftSplit {
+      0% { transform: translateX(0) rotate(0); }
+      100% { transform: translateX(-40px) rotate(-8deg); }
+    }
+    
+    @keyframes cakeRightSplit {
+      0% { transform: translateX(0) rotate(0); }
+      100% { transform: translateX(40px) rotate(8deg); }
+    }
+    
+    @keyframes confetti {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      100% { transform: translateY(400px) rotate(720deg); opacity: 0; }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes knifeSlide {
+      0% { transform: translateX(0) rotate(0); }
+      100% { transform: translateX(-150px) rotate(-15deg); }
+    }
+    
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .heartbeat {
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+    
+    .cake-left.split {
+      animation: cakeLeftSplit 0.8s ease-out forwards;
+    }
+    
+    .cake-right.split {
+      animation: cakeRightSplit 0.8s ease-out forwards;
+    }
+    
+    .ring-popup {
+      animation: ringPop 1s ease-out forwards, ringGlow 2s ease-in-out infinite 1s;
+    }
+    
+    .sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ffd700;
+      border-radius: 50%;
+      animation: sparkle 1.5s ease-in-out infinite;
+    }
+    
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      animation: confetti 3s ease-out forwards;
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease-out forwards;
+    }
+    
+    .cake-container {
+      cursor: default;
+      transition: transform 0.3s ease;
+    }
+    
+    .cake-container:hover:not(.cut) {
+      transform: scale(1.02);
+    }
+    
+    .instruction-text {
+      animation: float 2s ease-in-out infinite;
+    }
+    
+    #knife {
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transition: filter 0.2s ease;
+    }
+    
+    #knife:active {
+      cursor: grabbing;
+      filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.9));
+    }
+    
+    .knife-dragging {
+      filter: drop-shadow(0 0 20px rgba(255, 215, 0, 1)) drop-shadow(0 0 30px rgba(255, 215, 0, 0.7));
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #1a0a1e 0%, #2d1b35 30%, #4a2c54 60%, #2d1b35 100%);">
+   <!-- Floating Hearts Background -->
+   <div id="hearts-bg" class="fixed inset-0 pointer-events-none overflow-hidden"></div><!-- Main Content -->
+   <div class="relative z-10 min-h-full flex flex-col items-center justify-center px-4 py-8">
+    <!-- Title Section -->
+    <div class="text-center mb-8 fade-in">
+     <div class="heartbeat inline-block mb-4">
+      <svg width="60" height="60" viewbox="0 0 24 24" fill="#ff4d6d">
+       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+     </div>
+     <h1 id="main-title" class="font-romantic text-5xl md:text-7xl text-pink-300 mb-4" style="text-shadow: 0 0 30px rgba(255, 77, 109, 0.5);">Happy Love Anniversary</h1>
+     <p id="subtitle" class="font-elegant text-xl md:text-2xl text-pink-200 opacity-90">To My Forever Love</p>
+    </div><!-- Cake Section -->
+    <div class="relative mb-8">
+     <p id="instruction" class="instruction-text text-center text-pink-200 font-elegant text-lg mb-6 opacity-80">✨ Drag the knife to cut the cake ✨</p>
+     <div class="relative" style="width: 350px; height: 350px; display: flex; align-items: center; justify-content: center;"><!-- Knife (Right Side) -->
+      <svg id="knife" class="absolute" style="right: -80px; top: 80px; width: 100px; height: 200px; z-index: 20;" viewbox="0 0 100 200"><!-- Handle --> <rect x="35" y="120" width="30" height="60" rx="8" fill="#8b4513" /> <rect x="38" y="125" width="24" height="50" fill="#d4a574" /> <circle cx="50" cy="145" r="3" fill="#654321" /> <circle cx="50" cy="160" r="3" fill="#654321" /> <!-- Blade --> <path d="M 50 120 L 42 30 L 50 20 L 58 30 Z" fill="url(#knifeGradient)" stroke="#c0c0c0" stroke-width="1" /> <!-- Shine --> <line x1="50" y1="25" x2="50" y2="110" stroke="#fff" stroke-width="1" opacity="0.6" /> <defs>
+        <lineargradient id="knifeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+         <stop offset="0%" stop-color="#e8e8e8" />
+         <stop offset="50%" stop-color="#ffffff" />
+         <stop offset="100%" stop-color="#e8e8e8" />
+        </lineargradient>
+       </defs>
+      </svg><!-- Cake Container -->
+      <div id="cake-container" class="cake-container relative">
+       <!-- Left Half of Cake -->
+       <div id="cake-left" class="cake-left absolute left-0 top-0" style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);">
+        <svg width="280" height="320" viewbox="0 0 280 320">
+         <!-- Cake Base --> <ellipse cx="140" cy="300" rx="130" ry="20" fill="#8b4513" /> <!-- Bottom Tier --> <rect x="30" y="220" width="220" height="80" rx="10" fill="#ff69b4" /> <rect x="30" y="220" width="220" height="15" rx="5" fill="#ffb6c1" /> <!-- Frosting drips --> <ellipse cx="60" cy="220" rx="15" ry="25" fill="#fff0f5" /> <ellipse cx="100" cy="215" rx="12" ry="30" fill="#fff0f5" /> <ellipse cx="140" cy="218" rx="18" ry="28" fill="#fff0f5" /> <ellipse cx="180" cy="215" rx="12" ry="30" fill="#fff0f5" /> <ellipse cx="220" cy="220" rx="15" ry="25" fill="#fff0f5" /> <!-- Middle Tier --> <rect x="55" y="140" width="170" height="80" rx="10" fill="#ff1493" /> <rect x="55" y="140" width="170" height="15" rx="5" fill="#ff69b4" /> <!-- Heart decorations --> <path d="M90 180 l-8-8 a5.5 5.5 0 1 1 8-8 a5.5 5.5 0 1 1 8 8 z" fill="#fff" /> <path d="M140 175 l-10-10 a7 7 0 1 1 10-10 a7 7 0 1 1 10 10 z" fill="#fff" /> <path d="M190 180 l-8-8 a5.5 5.5 0 1 1 8-8 a5.5 5.5 0 1 1 8 8 z" fill="#fff" /> <!-- Top Tier --> <rect x="80" y="70" width="120" height="70" rx="10" fill="#ff69b4" /> <rect x="80" y="70" width="120" height="12" rx="5" fill="#ffb6c1" /> <!-- Top heart --> <path d="M140 50 l-15-15 a10 10 0 1 1 15-15 a10 10 0 1 1 15 15 z" fill="#ff1493" stroke="#fff" stroke-width="2" /> <!-- Candles --> <rect x="110" y="35" width="8" height="35" fill="#ffeb3b" /> <ellipse cx="114" cy="30" rx="6" ry="10" fill="#ff6b00" /> <ellipse cx="114" cy="28" rx="3" ry="6" fill="#ffeb3b" /> <rect x="162" y="35" width="8" height="35" fill="#ffeb3b" /> <ellipse cx="166" cy="30" rx="6" ry="10" fill="#ff6b00" /> <ellipse cx="166" cy="28" rx="3" ry="6" fill="#ffeb3b" /> <!-- Sprinkles --> <circle cx="70" cy="250" r="3" fill="#ffeb3b" /> <circle cx="95" cy="260" r="2" fill="#00ffff" /> <circle cx="120" cy="245" r="3" fill="#ff00ff" /> <circle cx="160" cy="255" r="2" fill="#00ff00" /> <circle cx="200" cy="248" r="3" fill="#ffeb3b" /> <circle cx="230" cy="260" r="2" fill="#ff00ff" />
+        </svg>
+       </div><!-- Right Half of Cake -->
+       <div id="cake-right" class="cake-right absolute left-0 top-0" style="clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);">
+        <svg width="280" height="320" viewbox="0 0 280 320">
+         <!-- Cake Base --> <ellipse cx="140" cy="300" rx="130" ry="20" fill="#8b4513" /> <!-- Bottom Tier --> <rect x="30" y="220" width="220" height="80" rx="10" fill="#ff69b4" /> <rect x="30" y="220" width="220" height="15" rx="5" fill="#ffb6c1" /> <!-- Frosting drips --> <ellipse cx="60" cy="220" rx="15" ry="25" fill="#fff0f5" /> <ellipse cx="100" cy="215" rx="12" ry="30" fill="#fff0f5" /> <ellipse cx="140" cy="218" rx="18" ry="28" fill="#fff0f5" /> <ellipse cx="180" cy="215" rx="12" ry="30" fill="#fff0f5" /> <ellipse cx="220" cy="220" rx="15" ry="25" fill="#fff0f5" /> <!-- Middle Tier --> <rect x="55" y="140" width="170" height="80" rx="10" fill="#ff1493" /> <rect x="55" y="140" width="170" height="15" rx="5" fill="#ff69b4" /> <!-- Heart decorations --> <path d="M90 180 l-8-8 a5.5 5.5 0 1 1 8-8 a5.5 5.5 0 1 1 8 8 z" fill="#fff" /> <path d="M140 175 l-10-10 a7 7 0 1 1 10-10 a7 7 0 1 1 10 10 z" fill="#fff" /> <path d="M190 180 l-8-8 a5.5 5.5 0 1 1 8-8 a5.5 5.5 0 1 1 8 8 z" fill="#fff" /> <!-- Top Tier --> <rect x="80" y="70" width="120" height="70" rx="10" fill="#ff69b4" /> <rect x="80" y="70" width="120" height="12" rx="5" fill="#ffb6c1" /> <!-- Top heart --> <path d="M140 50 l-15-15 a10 10 0 1 1 15-15 a10 10 0 1 1 15 15 z" fill="#ff1493" stroke="#fff" stroke-width="2" /> <!-- Candles --> <rect x="110" y="35" width="8" height="35" fill="#ffeb3b" /> <ellipse cx="114" cy="30" rx="6" ry="10" fill="#ff6b00" /> <ellipse cx="114" cy="28" rx="3" ry="6" fill="#ffeb3b" /> <rect x="162" y="35" width="8" height="35" fill="#ffeb3b" /> <ellipse cx="166" cy="30" rx="6" ry="10" fill="#ff6b00" /> <ellipse cx="166" cy="28" rx="3" ry="6" fill="#ffeb3b" /> <!-- Sprinkles --> <circle cx="70" cy="250" r="3" fill="#ffeb3b" /> <circle cx="95" cy="260" r="2" fill="#00ffff" /> <circle cx="120" cy="245" r="3" fill="#ff00ff" /> <circle cx="160" cy="255" r="2" fill="#00ff00" /> <circle cx="200" cy="248" r="3" fill="#ffeb3b" /> <circle cx="230" cy="260" r="2" fill="#ff00ff" />
+        </svg>
+       </div><!-- Invisible hitbox for proper sizing -->
+       <div style="width: 280px; height: 320px;"></div>
+      </div>
+     </div><!-- Ring Container (Hidden initially) -->
+     <div id="ring-container" class="hidden absolute left-1/2 transform -translate-x-1/2" style="top: 120px;">
+      <svg class="ring-popup" width="120" height="140" viewbox="0 0 120 140">
+       <!-- Ring box --> <rect x="15" y="60" width="90" height="70" rx="8" fill="#4a0e2e" /> <rect x="20" y="65" width="80" height="60" rx="5" fill="#6b1040" /> <ellipse cx="60" cy="85" rx="35" ry="8" fill="#2d0a1a" /> <!-- Ring cushion --> <ellipse cx="60" cy="100" rx="30" ry="15" fill="#8b2252" /> <!-- Ring band --> <ellipse cx="60" cy="75" rx="22" ry="28" fill="none" stroke="url(#goldGradient)" stroke-width="6" /> <!-- Diamond --> <polygon points="60,35 48,55 60,65 72,55" fill="url(#diamondGradient)" /> <polygon points="60,35 52,50 60,58 68,50" fill="#fff" opacity="0.8" /> <!-- Sparkles --> <circle cx="40" cy="40" r="2" fill="#fff" opacity="0.8" /> <circle cx="80" cy="45" r="2" fill="#fff" opacity="0.8" /> <circle cx="55" cy="25" r="1.5" fill="#fff" opacity="0.9" /> <circle cx="70" cy="30" r="1.5" fill="#fff" opacity="0.9" /> <defs>
+        <lineargradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" stop-color="#ffd700" />
+         <stop offset="50%" stop-color="#ffec80" />
+         <stop offset="100%" stop-color="#ffd700" />
+        </lineargradient>
+        <lineargradient id="diamondGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" stop-color="#e0f7ff" />
+         <stop offset="50%" stop-color="#ffffff" />
+         <stop offset="100%" stop-color="#b0e0ff" />
+        </lineargradient>
+       </defs>
+      </svg>
+     </div>
+    </div><!-- Ring Message (Hidden initially) -->
+    <div id="ring-message" class="hidden text-center mt-4">
+     <p id="ring-text" class="font-romantic text-4xl md:text-5xl text-yellow-300" style="text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);">Will you be mine forever?</p>
+     <div class="flex justify-center gap-2 mt-4">
+      <span class="text-3xl">💍</span> <span class="text-3xl heartbeat">❤️</span> <span class="text-3xl">💍</span>
+     </div>
+    </div><!-- Confetti Container -->
+    <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50"></div>
+   </div>
+  </div>
+  <script>
+    let cakeCut = false;
+    let isDraggingKnife = false;
+    let knifeStartX = 0;
+    let knifeStartY = 0;
+    let knifeDragDistance = 0;
+    
+    const defaultConfig = {
+      main_title: 'Happy Love Anniversary',
+      subtitle: 'To My Forever Love',
+      ring_message: 'Will you be mine forever?',
+      background_color: '#2d1b35',
+      text_color: '#f9a8d4',
+      accent_color: '#ffd700',
+      cake_color: '#ff69b4',
+      heart_color: '#ff4d6d'
+    };
+    
+    // Create floating hearts background
+    function createFloatingHearts() {
+      const container = document.getElementById('hearts-bg');
+      container.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.innerHTML = '❤️';
+        heart.style.cssText = `
+          position: absolute;
+          font-size: ${Math.random() * 20 + 10}px;
+          left: ${Math.random() * 100}%;
+          top: ${Math.random() * 100}%;
+          opacity: ${Math.random() * 0.3 + 0.1};
+          animation: float ${Math.random() * 3 + 3}s ease-in-out infinite;
+          animation-delay: ${Math.random() * 2}s;
+        `;
+        container.appendChild(heart);
+      }
+    }
+    
+    function cutCake() {
+      if (cakeCut) return;
+      cakeCut = true;
+      
+      const container = document.getElementById('cake-container');
+      const leftCake = document.getElementById('cake-left');
+      const rightCake = document.getElementById('cake-right');
+      const ringContainer = document.getElementById('ring-container');
+      const ringMessage = document.getElementById('ring-message');
+      const instruction = document.getElementById('instruction');
+      const knife = document.getElementById('knife');
+      
+      container.classList.add('cut');
+      instruction.style.opacity = '0';
+      knife.style.opacity = '0';
+      
+      // Split the cake
+      leftCake.classList.add('split');
+      rightCake.classList.add('split');
+      
+      // Create confetti
+      createConfetti();
+      
+      // Show ring after cake splits
+      setTimeout(() => {
+        ringContainer.classList.remove('hidden');
+        
+        // Show message
+        setTimeout(() => {
+          ringMessage.classList.remove('hidden');
+          ringMessage.classList.add('fade-in');
+        }, 800);
+      }, 600);
+    }
+    
+    function createConfetti() {
+      const container = document.getElementById('confetti-container');
+      const colors = ['#ff69b4', '#ffd700', '#ff1493', '#00ffff', '#ff00ff', '#ffeb3b', '#ff4d6d'];
+      const shapes = ['❤️', '💕', '✨', '💖', '💗'];
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        const isEmoji = Math.random() > 0.5;
+        
+        if (isEmoji) {
+          confetti.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+          confetti.style.fontSize = `${Math.random() * 15 + 10}px`;
+        } else {
+          confetti.style.width = `${Math.random() * 10 + 5}px`;
+          confetti.style.height = `${Math.random() * 10 + 5}px`;
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        }
+        
+        confetti.className = 'confetti-piece';
+        confetti.style.left = `${Math.random() * 100}%`;
+        confetti.style.top = '-20px';
+        confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+        confetti.style.animationDuration = `${Math.random() * 2 + 2}s`;
+        
+        container.appendChild(confetti);
+      }
+      
+      // Clean up confetti after animation
+      setTimeout(() => {
+        container.innerHTML = '';
+      }, 5000);
+    }
+    
+    // Knife dragging logic
+    const knife = document.getElementById('knife');
+    
+    knife.addEventListener('mousedown', (e) => {
+      isDraggingKnife = true;
+      knifeStartX = e.clientX;
+      knifeStartY = e.clientY;
+      knifeDragDistance = 0;
+      knife.classList.add('knife-dragging');
+    });
+    
+    knife.addEventListener('touchstart', (e) => {
+      isDraggingKnife = true;
+      knifeStartX = e.touches[0].clientX;
+      knifeStartY = e.touches[0].clientY;
+      knifeDragDistance = 0;
+      knife.classList.add('knife-dragging');
+    });
+    
+    document.addEventListener('mousemove', (e) => {
+      if (!isDraggingKnife || cakeCut) return;
+      
+      const deltaX = e.clientX - knifeStartX;
+      const deltaY = e.clientY - knifeStartY;
+      const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+      
+      // Move knife towards left (towards cake center)
+      if (deltaX < 0) {
+        knife.style.transform = `translateX(${deltaX}px) rotate(${Math.abs(deltaX) * 0.15}deg)`;
+        knifeDragDistance = Math.abs(deltaX);
+      }
+      
+      // If dragged more than 50px, cut the cake
+      if (knifeDragDistance > 50) {
+        cutCake();
+      }
+    });
+    
+    document.addEventListener('touchmove', (e) => {
+      if (!isDraggingKnife || cakeCut) return;
+      
+      const deltaX = e.touches[0].clientX - knifeStartX;
+      const deltaY = e.touches[0].clientY - knifeStartY;
+      
+      // Move knife towards left (towards cake center)
+      if (deltaX < 0) {
+        knife.style.transform = `translateX(${deltaX}px) rotate(${Math.abs(deltaX) * 0.15}deg)`;
+        knifeDragDistance = Math.abs(deltaX);
+      }
+      
+      // If dragged more than 50px, cut the cake
+      if (knifeDragDistance > 50) {
+        cutCake();
+      }
+    });
+    
+    document.addEventListener('mouseup', () => {
+      isDraggingKnife = false;
+      knife.classList.remove('knife-dragging');
+      // Reset knife position if cake not cut
+      if (!cakeCut) {
+        knife.style.transform = 'translateX(0) rotate(0)';
+      }
+    });
+    
+    document.addEventListener('touchend', () => {
+      isDraggingKnife = false;
+      knife.classList.remove('knife-dragging');
+      // Reset knife position if cake not cut
+      if (!cakeCut) {
+        knife.style.transform = 'translateX(0) rotate(0)';
+      }
+    });
+    
+    async function onConfigChange(config) {
+      document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+      document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+      document.getElementById('ring-text').textContent = config.ring_message || defaultConfig.ring_message;
+      
+      // Apply colors
+      const wrapper = document.getElementById('app-wrapper');
+      const bgColor = config.background_color || defaultConfig.background_color;
+      wrapper.style.background = `linear-gradient(135deg, #1a0a1e 0%, ${bgColor} 30%, ${adjustColor(bgColor, 30)} 60%, ${bgColor} 100%)`;
+      
+      const textColor = config.text_color || defaultConfig.text_color;
+      document.getElementById('main-title').style.color = textColor;
+      document.getElementById('subtitle').style.color = textColor;
+      
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      document.getElementById('ring-text').style.color = accentColor;
+    }
+    
+    function adjustColor(hex, amount) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const r = Math.min(255, ((num >> 16) & 0xff) + amount);
+      const g = Math.min(255, ((num >> 8) & 0xff) + amount);
+      const b = Math.min(255, (num & 0xff) + amount);
+      return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
+    }
+    
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+    
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['main_title', config.main_title || defaultConfig.main_title],
+        ['subtitle', config.subtitle || defaultConfig.subtitle],
+        ['ring_message', config.ring_message || defaultConfig.ring_message]
+      ]);
+    }
+    
+    // Initialize
+    createFloatingHearts();
+    
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ca2143f050ad96b',t:'MTc3MDQ1ODgzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
